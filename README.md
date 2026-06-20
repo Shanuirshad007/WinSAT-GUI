@@ -47,6 +47,46 @@ prerequisites to set up.
 
 ---
 
+## Download
+
+Get the files from GitHub: **https://github.com/Shanuirshad007/WinSAT-GUI**
+
+Pick **either** method below.
+
+### Method 1 — Download the ZIP (no tools needed)
+
+1. Open **https://github.com/Shanuirshad007/WinSAT-GUI** in your browser.
+2. Click the green **`<> Code`** button, then **Download ZIP**.
+3. Open the downloaded `WinSAT-GUI-main.zip` and **Extract All…** to a folder,
+   e.g. your Desktop.
+4. Open the extracted `WinSAT-GUI-main` folder — you'll find `Run WinSAT GUI.bat`,
+   `WinSAT-GUI.ps1`, and `README.md`.
+
+> **Important — unblock the files.** Windows marks files downloaded from the
+> internet as "blocked", which can stop the script from running. Right‑click
+> **`WinSAT-GUI.ps1`** → **Properties** → tick **Unblock** at the bottom →
+> **OK**. (Do the same for the `.bat` if needed.)
+
+Then jump to [How to run](#how-to-run).
+
+### Method 2 — Clone with Git
+
+Requires [Git for Windows](https://git-scm.com/download/win). In a terminal
+(PowerShell, Command Prompt, or Git Bash):
+
+```bash
+git clone https://github.com/Shanuirshad007/WinSAT-GUI.git
+cd WinSAT-GUI
+```
+
+That downloads the files into a `WinSAT-GUI` folder in your current directory.
+Then jump to [How to run](#how-to-run).
+
+> Files obtained via `git clone` are **not** marked as blocked, so you can skip
+> the Unblock step.
+
+---
+
 ## How to run
 
 1. Double‑click **`Run WinSAT GUI.bat`**.
