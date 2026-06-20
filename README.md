@@ -1,0 +1,101 @@
+# WinSAT GUI
+
+A graphical front‑end for **WinSAT** (the Windows System Assessment Tool) — the
+benchmark behind the old *Windows Experience Index*. It runs the same work as the
+`winsat formal` command line, but instead of scrolling text it shows the results
+as clean, colour‑coded bar charts that tell you at a glance what's fast and what's
+a bottleneck.
+
+![type: Windows desktop app · PowerShell + WPF · no install]()
+
+---
+
+## What it does
+
+* **Run Formal Assessment** — runs `winsat formal`, the complete benchmark
+  (processor, memory, graphics, gaming graphics, disk) and shows the six
+  **Windows Experience Index** subscores (1.0 – 9.9) plus the **base score**
+  (the lowest subscore, exactly how Windows defines it).
+* **Visual results** — every result is an animated, colour‑graded bar:
+  * 🔴 Poor &nbsp; 🟠 Fair &nbsp; 🟢 Good &nbsp; 💚 Excellent
+  * Subscore bars also show a word rating (Poor / Fair / Good / Excellent).
+  * Metric bars are longer and greener the faster the hardware is.
+* **Live progress** — a progress banner with an elapsed‑time clock and the
+  current activity while an assessment runs (no console window in your face).
+* **Fresh data only** — the app starts empty and only ever displays results from
+  a run you start in the current session. It never shows cached/old scores.
+* **Raw output (optional)** — a *Show raw output* checkbox reveals winsat's raw
+  text log if you want the gory details or need to troubleshoot.
+
+---
+
+## Requirements / compatibility
+
+This is a **self‑contained script** — there is nothing to install, compile, or
+download.
+
+| Requirement | Notes |
+|---|---|
+| **Windows 10 or Windows 11** | Works out of the box. (Also runs on Windows 7 / 8.1.) |
+| **Windows PowerShell 5.1** | Built into every Windows 10/11 install. |
+| **.NET Framework** | Built into Windows — provides the WPF user interface. |
+| **`winsat.exe`** | Present by default on Windows *client* editions. Windows **Server** does not ship WinSAT unless the Desktop Experience feature is added. |
+| **Administrator rights** | Required to run any assessment — WinSAT measures hardware and needs elevation. The launcher requests this for you (UAC prompt). |
+
+So on a normal Windows 10 or 11 PC you can just double‑click and go — no
+prerequisites to set up.
+
+---
+
+## How to run
+
+1. Double‑click **`Run WinSAT GUI.bat`**.
+2. Approve the **UAC / "Run as administrator"** prompt (WinSAT requires it).
+3. Click **Run Formal Assessment** and wait. A full run typically takes one to a
+   few minutes.
+4. When it finishes, the charts animate in with your results.
+
+> If you launch `WinSAT-GUI.ps1` directly (not via the .bat) without admin
+> rights, the app still opens but the assessment button is disabled; click
+> **Restart as Administrator** to elevate.
+
+---
+
+## How to read the results
+
+**Windows Experience Index (formal run)** — scores from **1.0 to 9.9**, higher is
+better. Windows takes your overall *base score* as the **lowest** of the
+subscores, because your slowest component is what holds the system back.
+
+| Subscore | What it measures |
+|---|---|
+| Processor | Calculations per second (compression / encryption) |
+| Memory (RAM) | Memory operations per second (bandwidth) |
+| Graphics | Desktop / window‑manager (Aero) performance |
+| Gaming graphics | 3D / Direct3D performance |
+| Primary disk | Disk data transfer rate |
+
+**Performance metrics** — the raw measurements behind the scores: CPU
+compression/encryption (MB/s), memory bandwidth (MB/s), desktop graphics (fps),
+video‑memory bandwidth (MB/s), and disk sequential/random read (MB/s).
+
+---
+
+## Notes & limitations
+
+* **Gaming graphics is a fixed value on modern Windows.** Microsoft no longer
+  runs the Direct3D test on current Windows 10/11 builds, so WinSAT returns a
+  hard‑coded sentinel (**9.9**) for the gaming‑graphics score. That's a WinSAT
+  behaviour, not a bug in this app — the app shows whatever WinSAT reports.
+* Results are read from each run's own fresh XML output, so the charts always
+  reflect the run you just started — never stale data.
+
+---
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `Run WinSAT GUI.bat` | Launcher — starts the GUI elevated, with no console window. **Start here.** |
+| `WinSAT-GUI.ps1` | The application (PowerShell + WPF). |
+| `README.md` | This file. |
